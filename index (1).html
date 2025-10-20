@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chango Check • Lista de compras</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <h1>🛒 Chango Check</h1>
+  </header>
+
+  <!-- Pantalla de bienvenida -->
+  <section id="screen-welcome" class="screen">
+    <div class="welcome-card">
+      <h2>Tu chango, pero digital</h2>
+      <p>Creá tu lista, marcá lo comprado y olvidate del papel.</p>
+      <button id="btn-start" class="btn-primary">Empezar mi lista</button>
+    </div>
+  </section>
+
+  <!-- Pantalla principal: Lista -->
+  <section id="screen-list" class="screen hidden" aria-labelledby="title-lista">
+    <div class="toolbar">
+      <h2 id="title-lista">Mi lista</h2>
+      <button id="btn-clear-bought" class="btn-secondary" aria-label="Eliminar productos comprados">Limpiar comprados</button>
+    </div>
+
+    <ul id="items" class="items" aria-live="polite" aria-relevant="additions removals"></ul>
+
+    <form id="form-add" class="add-form" autocomplete="off">
+      <label class="sr-only" for="input-name">Producto</label>
+      <input id="input-name" name="name" type="text" inputmode="text" placeholder="Ej: Leche, Pan, Arroz" required />
+      
+      <label class="sr-only" for="input-qty">Cant.</label>
+      <input id="input-qty" name="qty" type="number" min="1" step="1" value="1" placeholder="1" />
+
+      <button type="submit" class="btn-primary">Agregar</button>
+    </form>
+  </section>
+
+  <nav class="bottom-nav" aria-label="Navegación">
+    <button id="nav-home" class="nav-btn" aria-label="Ir a inicio">Inicio</button>
+    <button id="nav-list" class="nav-btn active" aria-label="Ir a lista">Lista</button>
+  </nav>
+
+  <template id="item-template">
+    <li class="item">
+      <label class="checkbox">
+        <input type="checkbox" class="toggle" />
+        <span class="check"></span>
+      </label>
+      <div class="content">
+        <span class="name"></span>
+        <span class="qty"></span>
+      </div>
+      <div class="actions">
+        <button class="edit" title="Editar">✏️</button>
+        <button class="delete" title="Eliminar">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
