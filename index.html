@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Chango Check • Lista de compras</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,11 +16,11 @@
   </header>
 
   <!-- Pantalla de bienvenida -->
-  <section id="screen-welcome" class="screen">
+  <section id="screen-welcome" class="screen" aria-labelledby="welcome-title">
     <div class="welcome-card">
-      <h2>Tu chango, pero digital</h2>
+      <h2 id="welcome-title">Tu chango, pero digital</h2>
       <p>Creá tu lista, marcá lo comprado y olvidate del papel.</p>
-      <button id="btn-start" class="btn-primary">Empezar mi lista</button>
+      <button id="btn-start" class="btn-primary" type="button">Empezar mi lista</button>
     </div>
   </section>
 
@@ -27,40 +28,41 @@
   <section id="screen-list" class="screen hidden" aria-labelledby="title-lista">
     <div class="toolbar">
       <h2 id="title-lista">Mi lista</h2>
-      <button id="btn-clear-bought" class="btn-secondary" aria-label="Eliminar productos comprados">Limpiar comprados</button>
+      <button id="btn-clear-bought" class="btn-secondary" type="button" aria-label="Eliminar productos comprados">Limpiar comprados</button>
     </div>
 
     <ul id="items" class="items" aria-live="polite" aria-relevant="additions removals"></ul>
 
-    <form id="form-add" class="add-form" autocomplete="off">
+    <form id="form-add" class="add-form" autocomplete="on">
       <label class="sr-only" for="input-name">Producto</label>
-      <input id="input-name" name="name" type="text" inputmode="text" placeholder="Ej: Leche, Pan, Arroz" required />
+      <input id="input-name" name="name" type="text" inputmode="text" placeholder="Ej: Leche, Pan, Arroz"
+             autocomplete="on" autocapitalize="none" enterkeyhint="done" required />
       
-      <label class="sr-only" for="input-qty">Cant.</label>
-      <input id="input-qty" name="qty" type="number" min="1" step="1" value="1" placeholder="1" />
+      <label class="sr-only" for="input-qty">Cantidad</label>
+      <input id="input-qty" name="qty" type="number" inputmode="numeric" min="1" step="1" value="1" placeholder="1" />
 
       <button type="submit" class="btn-primary">Agregar</button>
     </form>
   </section>
 
   <nav class="bottom-nav" aria-label="Navegación">
-    <button id="nav-home" class="nav-btn" aria-label="Ir a inicio">Inicio</button>
-    <button id="nav-list" class="nav-btn active" aria-label="Ir a lista">Lista</button>
+    <button id="nav-home" class="nav-btn" type="button" aria-label="Ir a inicio">Inicio</button>
+    <button id="nav-list" class="nav-btn active" type="button" aria-label="Ir a lista">Lista</button>
   </nav>
 
   <template id="item-template">
     <li class="item">
       <label class="checkbox">
         <input type="checkbox" class="toggle" />
-        <span class="check"></span>
+        <span class="check" aria-hidden="true"></span>
       </label>
       <div class="content">
         <span class="name"></span>
         <span class="qty"></span>
       </div>
       <div class="actions">
-        <button class="edit" title="Editar">✏️</button>
-        <button class="delete" title="Eliminar">🗑️</button>
+        <button class="edit" type="button" title="Editar">✏️</button>
+        <button class="delete" type="button" title="Eliminar">🗑️</button>
       </div>
     </li>
   </template>
